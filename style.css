@@ -686,3 +686,20 @@ main {
         font-size: 12px;
     }
 }
+
+.view-file-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #D98BA5;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.view-file-button:hover {
+    background-color: #C87591;
+}
