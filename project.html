@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio - Projects</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="quizzes.html" class="nav-link">Quizzes</a>
+            <a href="laboratory.html" class="nav-link">Laboratory Activities</a>
+            <a href="exams.html" class="nav-link">Exam</a>
+            <a href="project.html" class="nav-link active">Project</a>
+        </nav>
+
+        <a href="overview.html" class="overview-button">
+            Academic Overview
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="projects-page">
+
+        <section class="project-card">
+
+            <!-- PROJECT INTRODUCTION -->
+            <div class="project-heading">
+
+                <span class="project-category">
+                    SYSTEM DEVELOPMENT PROJECT
+                </span>
+
+                <h1>
+                    Hotel and Restaurant Reservation
+                    and Tracking System
+                </h1>
+
+                <p class="project-description">
+                    A reservation and tracking system developed
+                    as part of our academic project. It allows
+                    customers to reserve hotel rooms and restaurant
+                    tables while providing management features
+                    for staff and administrators.
+                </p>
+
+            </div>
+
+
+            <!-- PROJECT DOCUMENTATION - TWO COLUMNS -->
+            <div class="project-documents">
+
+
+                <!-- PROJECT EVALUATION -->
+                <section class="project-section">
+
+                    <div class="project-section-heading">
+
+                        <span class="section-number">01</span>
+
+                        <div>
+                            <h2>Project Evaluation</h2>
+                            <p>Documentation and evaluation of the project.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="document-viewer" data-viewer>
+
+                        <div class="document-pages">
+
+                            <img
+                                src="ProjEvalp1.jpeg"
+                                alt="Project Evaluation - Page 1"
+                                class="document-page active"
+                                onclick="openImage(event)">
+
+                            <img
+                                src="ProjEvalp2.jpeg"
+                                alt="Project Evaluation - Page 2"
+                                class="document-page"
+                                onclick="openImage(event)">
+
+                        </div>
+
+
+                        <div class="document-controls">
+
+                            <button
+                                type="button"
+                                class="document-arrow"
+                                data-prev
+                                disabled>
+                                &#10094;
+                            </button>
+
+                            <span class="document-page-count">
+                                <span data-current>1</span> / 2
+                            </span>
+
+                            <button
+                                type="button"
+                                class="document-arrow"
+                                data-next>
+                                &#10095;
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- QUALITY ASSURANCE -->
+                <section class="project-section">
+
+                    <div class="project-section-heading">
+
+                        <span class="section-number">02</span>
+
+                        <div>
+                            <h2>Quality Assurance Results</h2>
+                            <p>Quality assurance documentation and results.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="document-viewer" data-viewer>
+
+                        <div class="document-pages">
+
+                            <img
+                                src="QAp1.jpeg"
+                                alt="Quality Assurance - Page 1"
+                                class="document-page active"
+                                onclick="openImage(event)">
+
+                            <img
+                                src="QAp2.jpeg"
+                                alt="Quality Assurance - Page 2"
+                                class="document-page"
+                                onclick="openImage(event)">
+
+                        </div>
+
+
+                        <div class="document-controls">
+
+                            <button
+                                type="button"
+                                class="document-arrow"
+                                data-prev
+                                disabled>
+                                &#10094;
+                            </button>
+
+                            <span class="document-page-count">
+                                <span data-current>1</span> / 2
+                            </span>
+
+                            <button
+                                type="button"
+                                class="document-arrow"
+                                data-next>
+                                &#10095;
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+
+            <!-- GITHUB REPOSITORY -->
+            <div class="project-footer">
+
+                <div class="project-footer-info">
+
+                    <h2>Explore the Project</h2>
+
+                    <p>
+                        View the source code and project files
+                        through the GitHub repository.
+                    </p>
+
+                </div>
+
+                <a
+                    href="https://github.com/jms-cnl/hotel_restaurant_management_system.git"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="github-button">
+
+                    GitHub Repository
+                    <span>↗</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- IMAGE POPUP -->
+    <div
+        id="imagePopup"
+        style="display:none; position:fixed; inset:0;
+        background:rgba(0,0,0,0.85); z-index:99999;
+        justify-content:center; align-items:center;
+        padding:20px; box-sizing:border-box;"
+        onclick="closeImage()">
+
+        <button
+            type="button"
+            onclick="event.stopPropagation(); closeImage();"
+            style="position:absolute; top:15px; right:25px;
+            color:white; font-size:38px; background:none;
+            border:none; cursor:pointer;">
+            &times;
+        </button>
+
+        <img
+            id="popupImage"
+            src=""
+            alt="Enlarged project document"
+            style="max-width:95%; max-height:90%;
+            object-fit:contain;"
+            onclick="event.stopPropagation();">
+
+    </div>
+
+
+    <!-- SCRIPTS -->
+    <script>
+
+        // DOCUMENT PAGE NAVIGATION
+        document.querySelectorAll("[data-viewer]").forEach(viewer => {
+
+            const pages = viewer.querySelectorAll(".document-page");
+            const previousButton = viewer.querySelector("[data-prev]");
+            const nextButton = viewer.querySelector("[data-next]");
+            const currentPage = viewer.querySelector("[data-current]");
+
+            let currentIndex = 0;
+
+            function showPage(index) {
+
+                pages.forEach((page, i) => {
+                    page.classList.toggle("active", i === index);
+                });
+
+                currentPage.textContent = index + 1;
+
+                previousButton.disabled = index === 0;
+                nextButton.disabled = index === pages.length - 1;
+
+            }
+
+            previousButton.addEventListener("click", () => {
+
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    showPage(currentIndex);
+                }
+
+            });
+
+            nextButton.addEventListener("click", () => {
+
+                if (currentIndex < pages.length - 1) {
+                    currentIndex++;
+                    showPage(currentIndex);
+                }
+
+            });
+
+            showPage(currentIndex);
+
+        });
+
+
+        // IMAGE POPUP - SAME AS QUIZZES PAGE
+        function openImage(event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            document.getElementById("popupImage").src =
+                event.currentTarget.src;
+
+            document.getElementById("imagePopup").style.display = "flex";
+
+        }
+
+        function closeImage() {
+
+            document.getElementById("imagePopup").style.display = "none";
+
+        }
+
+    </script>
+
+</body>
+</html>
